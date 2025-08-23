@@ -1,11 +1,11 @@
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "@/components/layout";
-import MarxHeader from "@/components/terminal/marx-header";
+import KasperHeader from "@/components/terminal/kasper-header";
 import MacroChart from "@/components/macro/macro-chart";
 import { getIndicatorsIndex } from "@/lib/macro";
 
-export default function Dashboard() {
+export default function Explorer() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const { data: indicators = [], isLoading, error } = useQuery({
@@ -26,7 +26,7 @@ export default function Dashboard() {
   }, [indicators, searchQuery]);
 
   return (
-    <Layout header={<MarxHeader showSearch={false} showTimeframes={false} />}>
+    <Layout header={<KasperHeader showSearch={false} showTimeframes={false} />}>
       <div className="px-4 py-3 border-b border-terminal-border">
         <div className="max-w-2xl mx-auto">
           <input
