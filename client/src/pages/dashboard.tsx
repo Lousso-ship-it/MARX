@@ -1,13 +1,15 @@
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import Layout from "@/components/layout";
+import MarxHeader from "@/components/terminal/marx-header";
 import MacroChart from "@/components/macro/macro-chart";
 import { getIndicatorsIndex } from "@/lib/macro";
 
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
-  
-  const { data: indicators = [], isLoading, error } = useQuery({ 
-    queryKey: ['macro_index'], 
+
+  const { data: indicators = [], isLoading, error } = useQuery({
+    queryKey: ['macro_index'],
     queryFn: getIndicatorsIndex,
     retry: 2,
     staleTime: 5 * 60 * 1000 // 5 minutes
@@ -15,7 +17,7 @@ export default function Dashboard() {
 
   const filteredIndicators = useMemo(() => {
     if (!searchQuery.trim()) return indicators;
-    
+
     const query = searchQuery.toLowerCase();
     return indicators.filter(ind =>
       ind.indicator_name.toLowerCase().includes(query) ||
@@ -24,25 +26,7 @@ export default function Dashboard() {
   }, [indicators, searchQuery]);
 
   return (
-    <div className="h-screen w-screen bg-terminal-bg text-terminal-text font-bloomberg overflow-hidden flex flex-col">
-      {/* Header */}
-      <div className="marx-header">
-        <div className="flex items-center gap-3">
-          <div className="text-marx-green font-bold text-sm font-bloomberg">
-            📊 MARX — Explorer
-          </div>
-        </div>
-        
-        <div className="flex items-center gap-3 text-xs">
-          <nav className="flex items-center gap-2">
-            <a href="/" className="px-2 py-1 rounded hover:bg-terminal-panel hover:text-marx-green">Home</a>
-            <a href="/terminal" className="px-2 py-1 rounded hover:bg-terminal-panel hover:text-marx-green">Terminal</a>
-            <a href="/dashboard" className="px-2 py-1 rounded hover:bg-terminal-panel hover:text-marx-green">Explorer</a>
-          </nav>
-        </div>
-      </div>
-      
-      {/* Search Bar */}
+    <Layout header={<MarxHeader showSearch={false} showTimeframes={false} />}>
       <div className="px-4 py-3 border-b border-terminal-border">
         <div className="max-w-2xl mx-auto">
           <input
@@ -57,14 +41,13 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="flex-1 p-4 overflow-y-auto">
         {error && (
           <div className="text-center text-terminal-red mb-4">
             Error loading indicators: {error.message}
           </div>
         )}
-        
+
         {isLoading ? (
           <div className="text-center text-terminal-text-muted">
             Loading macro indicators...
@@ -83,6 +66,6 @@ export default function Dashboard() {
           </div>
         )}
       </div>
-    </div>
+    </Layout>
   );
 }
