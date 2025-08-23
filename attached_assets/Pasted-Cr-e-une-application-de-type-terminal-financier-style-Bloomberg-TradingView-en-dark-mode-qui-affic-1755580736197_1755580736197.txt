@@ -1,0 +1,81 @@
+Crée une application de type terminal financier (style Bloomberg/TradingView) en dark mode qui affiche et explore les données boursières et fondamentales provenant des fichiers CSV suivants :
+
+market_data.csv → prix, volumes, variation.
+
+corp_trading_metrics.csv → P/E, RSI, rendements, volatilité.
+
+corp_income_statement.csv → revenus, marges, EPS.
+
+corp_balance_sheet.csv → actifs, dettes, liquidité, levier.
+
+corp_cashflow.csv → flux de trésorerie, capex, FCF.
+
+corp_valuation_data.csv → ratios de valorisation (P/E, EV/EBITDA).
+
+corp_esg.csv → scores ESG.
+
+corp_analyst.csv → consensus analystes (target price, rating).
+
+corp_info.csv → secteur, industrie, employés, fondation.
+
+Exigences de l’interface
+
+Barre supérieure fixe
+
+Logo (ex: ENTELLECT).
+
+Barre de recherche ticker/entreprise (autocomplete).
+
+Tabs rapides : Markets | Equities | ESG | Analytics | Watchlist.
+
+Horloge avec fuseau horaire.
+
+Colonne gauche (Watchlist & filtres)
+
+Liste des tickers suivis (AAPL, MSFT, GOOGL, AMZN, …).
+
+Variation en temps réel (+/- %).
+
+Filtres dynamiques (par secteur, pays).
+
+Zone centrale (Contenu principal)
+
+Graphique TradingView intégré (ou ECharts Highcharts pour courbes/volumes).
+
+Possibilité de basculer entre Price, Volume, Market Cap, P/E.
+
+Comparaison entre tickers.
+
+Colonne droite (Key Metrics & Info)
+
+Open, High, Low, Volume du jour.
+
+Market Cap, P/E, RSI, 52W High/Low, Div Yield.
+
+Company Info (secteur, industrie, employés, fondation).
+
+Zone inférieure (Tableaux analytiques)
+
+Market Data → prix, variation, volume.
+
+Technical → MA(5), MA(20), RSI.
+
+P&L (TTM) → revenus, marges, EPS.
+
+Balance Sheet → actifs, dettes.
+
+Analysts → target price, ratings.
+
+ESG Score → environnemental, social, gouvernance.
+
+Style & UX
+
+Dark mode (fond noir #0D0D0D, gris anthracite #1A1A1A).
+
+Typographie monospace (Roboto Mono ou Source Code Pro).
+
+Couleurs : vert (#00FF66) pour hausses, rouge (#FF4D4D) pour baisses, jaune (#FFD633) pour alertes.
+
+Chiffres en mise à jour clignotante subtile à chaque refresh.
+
+Charts compacts, interactifs, possibilité de comparer plusieurs entreprises.
