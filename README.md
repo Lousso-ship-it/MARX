@@ -31,4 +31,9 @@ npm start
 npm run check
 ```
 
+### 6. Lancer l'interface en terminal
+```bash
+npm run terminal
+```
+
 Ces commandes assurent le bon fonctionnement de l'interface unifiée et minimaliste.
