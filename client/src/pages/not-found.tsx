@@ -1,9 +1,9 @@
 import Layout from "@/components/layout";
-import MarxHeader from "@/components/terminal/marx-header";
+import KasperHeader from "@/components/terminal/kasper-header";
 
 export default function NotFound() {
   return (
-    <Layout header={<MarxHeader showSearch={false} showTimeframes={false} />}>
+    <Layout header={<KasperHeader showSearch={false} showTimeframes={false} />}>
       <div className="flex-1 flex items-center justify-center">
         <div className="text-center">
           <div className="text-6xl font-bold text-marx-green mb-4">404</div>
@@ -16,13 +16,13 @@ export default function NotFound() {
               onClick={() => window.location.href = "/terminal"}
               className="px-4 py-2 bg-marx-green text-terminal-bg rounded font-bold hover:bg-marx-accent transition-colors"
             >
-              Marx Terminal
+              Kasper Terminal
             </button>
             <button
-              onClick={() => window.location.href = "/dashboard"}
+              onClick={() => window.location.href = "/explorer"}
               className="px-4 py-2 bg-terminal-panel border border-terminal-border text-terminal-text rounded hover:bg-terminal-secondary transition-colors"
             >
-              Dashboard
+              Explorer
             </button>
           </div>
         </div>

@@ -72,7 +72,7 @@ app.get("/health", (req, res) => {
   res.json({
     status: "healthy",
     timestamp: new Date().toISOString(),
-    service: "Marx Terminal API",
+    service: "Kasper Terminal API",
     version: "1.0.0"
   });
 });
@@ -117,21 +117,21 @@ app.get("*", (req, res) => {
 
 // ========= WEBSOCKET SERVER (Real-time Updates) =========
 const server = app.listen(PORT, () => {
-  console.log(`🚀 Marx Terminal Server running on port ${PORT}`);
+  console.log(`🚀 Kasper Terminal Server running on port ${PORT}`);
   console.log(`📊 Financial Terminal: http://localhost:${PORT}/terminal`);
-  console.log(`🌍 Macro Dashboard: http://localhost:${PORT}/dashboard`);
+  console.log(`🌍 Macro Explorer: http://localhost:${PORT}/explorer`);
 });
 
 const wss = new WebSocketServer({ server });
 
 // WebSocket connection handling
 wss.on("connection", (ws: WebSocket) => {
-  console.log("📡 Marx Terminal: Client connected to WebSocket");
+  console.log("📡 Kasper Terminal: Client connected to WebSocket");
 
   // Send welcome message
   ws.send(JSON.stringify({
     type: "welcome",
-    message: "Connected to Marx Terminal",
+    message: "Connected to Kasper Terminal",
     timestamp: new Date().toISOString()
   }));
 
@@ -194,7 +194,7 @@ wss.on("connection", (ws: WebSocket) => {
 
   // Clean up on disconnect
   ws.on("close", () => {
-    console.log("📡 Marx Terminal: Client disconnected from WebSocket");
+    console.log("📡 Kasper Terminal: Client disconnected from WebSocket");
     clearInterval(marketUpdateInterval);
   });
 
@@ -206,7 +206,7 @@ wss.on("connection", (ws: WebSocket) => {
 
 // ========= DATA INITIALIZATION =========
 async function initializeData() {
-  console.log("📊 Marx Terminal: Initializing data...");
+  console.log("📊 Kasper Terminal: Initializing data...");
   
   try {
     // Load financial data (TradeVisual)
@@ -215,9 +215,9 @@ async function initializeData() {
     // Load macro data (EntellectData)
     await storage.loadMacroDataFromCSV();
     
-    console.log("✅ Marx Terminal: Data initialization complete");
+    console.log("✅ Kasper Terminal: Data initialization complete");
   } catch (error) {
-    console.error("❌ Marx Terminal: Data initialization failed:", error);
+    console.error("❌ Kasper Terminal: Data initialization failed:", error);
   }
 }
 
@@ -226,7 +226,7 @@ initializeData();
 
 // ========= GRACEFUL SHUTDOWN =========
 process.on("SIGINT", () => {
-  console.log("\n🛑 Marx Terminal: Shutting down gracefully...");
+  console.log("\n🛑 Kasper Terminal: Shutting down gracefully...");
   
   wss.clients.forEach((client) => {
     if (client.readyState === client.OPEN) {
@@ -235,7 +235,7 @@ process.on("SIGINT", () => {
   });
   
   server.close(() => {
-    console.log("✅ Marx Terminal: Server closed");
+    console.log("✅ Kasper Terminal: Server closed");
     process.exit(0);
   });
 });

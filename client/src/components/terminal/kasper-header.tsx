@@ -3,15 +3,15 @@ import { useSelectedTicker } from "@/hooks/selected-ticker";
 
 const timeFrames = ["1D", "1W", "1M", "3M", "6M", "1Y", "MAX"];
 
-interface MarxHeaderProps {
+interface KasperHeaderProps {
   showSearch?: boolean;
   showTimeframes?: boolean;
 }
 
-export default function MarxHeader({
+export default function KasperHeader({
   showSearch = true,
   showTimeframes = true,
-}: MarxHeaderProps) {
+}: KasperHeaderProps) {
   const { timeframe, setTimeframe } = useSelectedTicker();
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -25,12 +25,11 @@ export default function MarxHeader({
   return (
     <div className="marx-header justify-between">
       <div className="flex items-center gap-3">
-        <div className="text-marx-green font-bold text-sm font-bloomberg">📊 MARX</div>
+        <div className="text-marx-green font-bold text-sm font-bloomberg">📊 KASPER</div>
         <div className="h-4 w-px bg-terminal-border"></div>
         <nav className="flex items-center gap-2 text-xs">
-          <a href="/" className="px-2 py-1 rounded hover:bg-terminal-panel hover:text-marx-green">Home</a>
           <a href="/terminal" className="px-2 py-1 rounded hover:bg-terminal-panel hover:text-marx-green">Terminal</a>
-          <a href="/dashboard" className="px-2 py-1 rounded hover:bg-terminal-panel hover:text-marx-green">Explorer</a>
+          <a href="/explorer" className="px-2 py-1 rounded hover:bg-terminal-panel hover:text-marx-green">Explorer</a>
         </nav>
         {showSearch && (
           <div className="flex-1 max-w-sm">

@@ -1,9 +1,9 @@
 {
-  "name": "marx-terminal",
+  "name": "kasper",
   "version": "1.0.0", 
   "type": "module",
   "license": "MIT",
-  "description": "Marx Terminal - Bloomberg-style financial platform with green theme",
+  "description": "Kasper Terminal - Bloomberg-style financial platform with green theme",
   "scripts": {
     "dev": "set NODE_ENV=development && tsx server/index.ts",
     "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist/server --out-extension:.js=.js",

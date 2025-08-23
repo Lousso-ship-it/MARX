@@ -1,22 +1,18 @@
 import Layout from "@/components/layout";
-import MarxHeader from "@/components/terminal/marx-header";
+import KasperHeader from "@/components/terminal/kasper-header";
+import Heatmap from "@/components/heatmap";
+import PerformanceTable from "@/components/performance-table";
 
 export default function Home() {
   return (
-    <Layout header={<MarxHeader showSearch={false} showTimeframes={false} />}>
-      <div className="flex-1 p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <a href="/terminal" className="marx-panel p-6 hover:border-marx-green transition-colors">
-          <div className="text-marx-green font-bold text-lg mb-2">Financial Terminal</div>
-          <div className="text-terminal-text-dim text-sm">
-            Bloomberg-style workspace: watchlist, live chart, metrics and tables.
-          </div>
-        </a>
-        <a href="/dashboard" className="marx-panel p-6 hover:border-marx-green transition-colors">
-          <div className="text-marx-green font-bold text-lg mb-2">Macro Dashboard</div>
-          <div className="text-terminal-text-dim text-sm">
-            World Bank and IMF indicators explorer with country switching.
-          </div>
-        </a>
+    <Layout header={<KasperHeader showSearch={false} showTimeframes={false} />}>
+      <div className="flex flex-col h-full">
+        <div className="flex-1 p-4">
+          <Heatmap />
+        </div>
+        <div className="flex-1 overflow-auto p-4">
+          <PerformanceTable />
+        </div>
       </div>
     </Layout>
   );
